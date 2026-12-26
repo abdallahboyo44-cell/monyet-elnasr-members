@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أعضاء حزب حماة الوطن — أمانة منية النصر محافظة الدقهلية</title>
+
+  <!-- تحميل خط التجوال وخط أميري/الثلث لدعم الهوية العربية الفخمة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- مكتبة JsBarcode لتوليد باركود حقيقي عالي الدقة لكل عضو -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Cairo', 'sans-serif'],
+            display: ['Amiri', 'Cairo', 'serif'],
+          },
+          colors: {
+            burgundy: {
+              950: '#24070e',
+              900: '#3b0c18',
+              800: '#531222',
+              700: '#6e192f',
+              600: '#8a223d',
+            },
+            gold: {
+              100: '#fdf7e7',
+              200: '#f8e7bd',
+              300: '#f0cf85',
+              400: '#e3b24b',
+              500: '#cf9627',
+              600: '#b3791b',
+              700: '#8f5b16',
+            }
+          },
+          boxShadow: {
+            royal: '0 18px 45px -12px rgba(59, 12, 24, 0.22)',
+            goldGlow: '0 0 0 3px rgba(227, 178, 75, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --burgundy-dark: #3b0c18;
+      --burgundy-mid: #5d1427;
+      --gold-main: #d49b2a;
+      --gold-light: #f5df9e;
+      --surface-bg: #f6f3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--surface-bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 155, 42, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(59, 12, 24, 0.08) 0%, transparent 45%);
+      color: #1f1b1d;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .royal-header-bg {
+      background: linear-gradient(120deg, #270710 0%, #3b0c18 45%, #581325 82%, #3b0c18 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .royal-header-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        45deg,
+        rgba(227, 178, 75, 0.06) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(227, 178, 75, 0.06) 50%,
+        rgba(227, 178, 75, 0.06) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .gold-border-accent {
+      border-bottom: 4px solid #d49b2a;
+      box-shadow: 0 6px 24px rgba(39, 7, 16, 0.25);
+    }
+
+    .id-card-shell {
+      background: linear-gradient(145deg, #ffffff 0%, #fcf9f2 62%, #f6edd8 100%);
+      border: 2px solid #d49b2a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .id-card-banner {
+      background: linear-gradient(115deg, #2a0710 0%, #460e1d 60%, #65172c 100%);
+      border-bottom: 3px solid #e3b24b;
+    }
+
+    .id-watermark {
+      position: absolute;
+      left: -30px;
+      bottom: -35px;
+      width: 190px;
+      height: 190px;
+      opacity: 0.055;
+      pointer-events: none;
+      transform: rotate(-12deg);
+    }
+
+    /* Toast Notification Animation */
+    @keyframes slideUpFade {
+      0% { transform: translateY(18px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.28s ease-out forwards;
+    }
+
+    /* تنسيق الطباعة الاحترافي للكارنيه / بطاقة العضوية لتملأ مساحة الورقة بوضوح ودقة */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      body.printing-card * {
+        visibility: hidden !important;
+      }
+
+      body.printing-card #printableCardArea,
+      body.printing-card #printableCardArea * {
+        visibility: visible !important;
+      }
+
+      body.printing-card #printableCardArea {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 12mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: #ffffff !important;
+        z-index: 99999 !important;
+      }
+
+      body.printing-card .id-card-shell {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 245mm !important;
+        border: 3px solid #3b0c18 !important;
+        box-shadow: none !important;
+        border-radius: 18px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body.printing-card .id-card-banner,
+      body.printing-card .print-color-exact {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body.printing-card .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-300 selection:text-burgundy-950">
+
+  <!-- شريط التنبيهات (بديل أنيق عن alert) -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- الهيدر الرئيسي للهوية الرسمية -->
+  <header class="royal-header-bg gold-border-accent text-white no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 relative z-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+
+        <!-- شعار الحزب + العنوان الرسمي -->
+        <div class="flex items-center gap-4 text-center md:text-right">
+          <div id="headerLogoWrapper" class="shrink-0 transition-all duration-300">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-lg border-2 border-gold-400 flex items-center justify-center overflow-hidden">
+              <img
+                id="headerLogoImg"
+                src=""
+                alt="شعار حزب حماة الوطن"
+                class="w-full h-full object-contain rounded-xl"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-xs font-bold mb-1.5">
+              <span>منظومة العضوية والبيانات الرسمية</span>
+              <span>•</span>
+              <span>محافظة الدقهلية</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-snug">
+              أعضاء حزب حماة الوطن أمانة منية النصر محافظة الدقهلية
+            </h1>
+            <p class="text-xs sm:text-sm text-gold-100/85 mt-0.5 font-medium">
+              تسجيل الأعضاء الجدد وإصدار بطاقات العضوية الرقمية والباركود والمتابعة الإدارية الموحدة
+            </p>
+          </div>
+        </div>
+
+        <!-- أزرار التنقل بين الوضع العام (عضو) ولوحة الإدارة -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="btnModeMember"
+            onclick="switchView('member')"
+            class="px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-2 shadow-md"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+            <span>عضو</span>
+          </button>
+
+          <button
+            id="btnModeAdmin"
+            onclick="openAdminPortal()"
+            class="px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-2 shadow-md"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>إدارة</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي للتطبيق -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- شاشة البداية / الاختيار السريع -->
+    <!-- ===================================================================== -->
+    <section id="welcomeView" class="space-y-6 no-print">
+      <div class="bg-white rounded-3xl shadow-royal border border-gold-200/80 p-6 sm:p-10 text-center max-w-3xl mx-auto">
+        <div id="welcomeLogoBox" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-3xl bg-burgundy-950/5 border-2 border-gold-400/70 p-2.5 flex items-center justify-center shadow-inner mb-5">
+          <img id="welcomeLogoImg" src="" alt="شعار حزب حماة الوطن" class="w-full h-full object-contain rounded-2xl" />
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-burgundy-900 mb-2">
+          أعضاء حزب حماة الوطن أمانة منية النصر محافظة الدقهلية
+        </h2>
+        <p class="text-gray-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
+          اختر <span class="font-bold text-burgundy-800">«عضو»</span> لفتح نموذج تسجيل العضوية وإصدار كود العضوية والباركود الخاص والبطاقة الرقمية القابلة للطباعة، أو اختر <span class="font-bold text-burgundy-800">«إدارة»</span> للدخول إلى لوحة التحكم وإدارة البيانات والشعار والأرشيف.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            onclick="switchView('member')"
+            class="w-full sm:w-56 py-3.5 px-6 rounded-2xl bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-burgundy-950 font-extrabold text-base shadow-lg hover:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>تسجيل عضو جديد</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <button
+            onclick="openAdminPortal()"
+            class="w-full sm:w-56 py-3.5 px-6 rounded-2xl bg-burgundy-900 hover:bg-burgundy-800 text-white font-extrabold text-base shadow-lg hover:shadow-xl border border-gold-400/40 transition-all cursor-pointer flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>دخول الإدارة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- قسم العضو: نموذج تسجيل عضو جديد + معاينة الكارنيه والباركود والطباعة -->
+    <!-- ===================================================================== -->
+    <section id="memberView" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <button
+          onclick="switchView('welcome')"
+          class="px-4 py-2 rounded-xl bg-white hover:bg-gray-50 text-burgundy-900 font-bold text-sm border border-gray-200 shadow-sm cursor-pointer inline-flex items-center gap-2 transition"
+        >
+          <span>العودة للبداية</span>
+        </button>
+
+        <div class="text-xs sm:text-sm text-gray-500 font-medium">
+          إصدار فوري لكود العضوية والباركود الفريد والبطاقة القابلة للطباعة
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- العمود الأيمن: نموذج تسجيل عضو جديد -->
+        <div class="lg:col-span-6 bg-white rounded-3xl shadow-royal border border-gray-100 p-6 sm:p-7 no-print">
+          <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-5">
+            <div>
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-gold-500 ml-2"></span>
+              <h2 class="inline text-xl font-extrabold text-burgundy-900">تسجيل عضو جديد — أمانة منية النصر</h2>
+              <p class="text-xs text-gray-500 mt-1">يرجى إدخال جميع البيانات بدقة لإصدار الكارنيه والباركود الخاص بالعضو</p>
+            </div>
+          </div>
+
+          <form id="memberRegistrationForm" onsubmit="handleMemberSubmit(event)" class="space-y-4">
+            <!-- الاسم الرباعي بالكامل -->
+            <div>
+              <label for="memberName" class="block text-sm font-bold text-gray-800 mb-1.5">
+                الاسم الرباعي بالكامل <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="memberName"
+                required
+                placeholder="مثال: محمد أحمد السيد إبراهيم"
+                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 focus:ring-2 focus:ring-gold-400/40 outline-none transition text-sm sm:text-base bg-gray-50/40 focus:bg-white"
+              />
+            </div>
+
+            <!-- الرقم القومي و رقم الهاتف -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="memberNationalId" class="block text-sm font-bold text-gray-800 mb-1.5">
+                  الرقم القومي (14 رقماً) <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="memberNationalId"
+                  required
+                  maxlength="14"
+                  pattern="\d{14}"
+                  placeholder="مثال: 29501011201234"
+                  class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 focus:ring-2 focus:ring-gold-400/40 outline-none transition text-sm sm:text-base bg-gray-50/40 focus:bg-white tracking-wider"
+                />
+              </div>
+
+              <div>
+                <label for="memberPhone" class="block text-sm font-bold text-gray-800 mb-1.5">
+                  رقم الهاتف / واتساب <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="memberPhone"
+                  required
+                  placeholder="مثال: 01012345678"
+                  class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 focus:ring-2 focus:ring-gold-400/40 outline-none transition text-sm sm:text-base bg-gray-50/40 focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <!-- العنوان -->
+            <div>
+              <label for="memberAddress" class="block text-sm font-bold text-gray-800 mb-1.5">
+                العنوان / القرية / الوحدة الحزبية <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="memberAddress"
+                required
+                placeholder="مثال: منية النصر - محافظة الدقهلية"
+                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 focus:ring-2 focus:ring-gold-400/40 outline-none transition text-sm sm:text-base bg-gray-50/40 focus:bg-white"
+              />
+            </div>
+
+            <!-- الصفة / اللجنة التنظيمية (حقل نصي مفتوح بالكامل بناءً على طلب المستخدم) -->
+            <div>
+              <label for="memberRole" class="block text-sm font-bold text-gray-800 mb-1.5">
+                الصفة / اللجنة التنظيمية <span class="text-red-600">*</span>
+                <span class="text-xs font-normal text-burgundy-700 mr-1">(حقل مفتوح — اكتب الصفة أو اللجنة أو الأمانة بحرية)</span>
+              </label>
+              <input
+                type="text"
+                id="memberRole"
+                required
+                placeholder="مثال: أمين لجنة الشباب / عضو هيئة مكتب / أمانة المرأة / لجنة التنظيم..."
+                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 focus:ring-2 focus:ring-gold-400/40 outline-none transition text-sm sm:text-base bg-gray-50/40 focus:bg-white"
+              />
+            </div>
+
+            <!-- رفع صورة شخصية اختيارية للعضو لتظهر على الكارنيه -->
+            <div>
+              <label for="memberPhotoInput" class="block text-sm font-bold text-gray-800 mb-1.5">
+                صورة العضو للبطاقة (اختياري — يُستخدم شعار الحزب/أيقونة الهوية تلقائياً عند عدم الرفع)
+              </label>
+              <div class="flex items-center gap-3">
+                <input
+                  type="file"
+                  id="memberPhotoInput"
+                  accept="image/*"
+                  onchange="handleMemberPhotoUpload(event)"
+                  class="block w-full text-xs sm:text-sm text-gray-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-burgundy-900 file:text-gold-200 hover:file:bg-burgundy-800 cursor-pointer border border-gray-200 rounded-xl p-1"
+                />
+                <button
+                  type="button"
+                  onclick="clearMemberPhoto()"
+                  class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold shrink-0 cursor-pointer"
+                >
+                  إزالة الصورة
+                </button>
+              </div>
+            </div>
+
+            <!-- زر تأكيد التسجيل وإصدار كود العضوية والباركود -->
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-gold-600 via-gold-500 to-gold-400 hover:from-gold-700 hover:to-gold-500 text-burgundy-950 font-extrabold text-base shadow-lg hover:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>تأكيد التسجيل وإصدار كود العضوية والباركود</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- العمود الأيسر: معاينة بطاقة العضوية الرقمية / الكارنيه + الباركود + زر الطباعة -->
+        <div class="lg:col-span-6 space-y-4">
+          <div id="printableCardArea">
+            <div class="id-card-shell rounded-3xl shadow-royal">
+
+              <!-- علامة مائية خفيفة في الخلفية -->
+              <img id="cardWatermarkImg" src="" alt="" class="id-watermark" />
+
+              <!-- الجزء العلوي للبطاقة -->
+              <div class="id-card-banner px-5 py-4 text-white flex items-center justify-between gap-3 relative z-10">
+                <div class="flex items-center gap-3">
+                  <div id="cardPartyLogoBox" class="w-14 h-14 rounded-2xl bg-white p-1 border-2 border-gold-400 shadow flex items-center justify-center shrink-0">
+                    <img id="cardPartyLogoImg" src="" alt="شعار الحزب" class="w-full h-full object-contain rounded-xl" />
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-bold text-gold-300 tracking-wide">بطاقة عضوية رسمية</p>
+                    <h3 class="text-base sm:text-lg font-extrabold leading-tight">حزب حماة الوطن — أمانة منية النصر</h3>
+                    <p class="text-[11px] text-gold-100/80">محافظة الدقهلية • جمهورية مصر العربية</p>
+                  </div>
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-gold-400 text-burgundy-950 font-extrabold text-xs shadow shrink-0 print-color-exact">
+                  الدقهلية
+                </span>
+              </div>
+
+              <!-- جسم البطاقة: صورة العضو + البيانات الكاملة + الباركود الفريد -->
+              <div class="p-5 sm:p-6 relative z-10 space-y-5">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+
+                  <!-- صورة / هوية العضو -->
+                  <div class="flex flex-col items-center shrink-0">
+                    <div class="w-24 h-28 rounded-2xl bg-burgundy-950/5 border-2 border-burgundy-800/20 overflow-hidden flex items-center justify-center shadow-sm">
+                      <img id="cardMemberPhoto" src="" alt="صورة العضو" class="w-full h-full object-cover hidden" />
+                      <div id="cardMemberDefaultAvatar" class="flex flex-col items-center justify-center text-burgundy-900 p-2 text-center">
+                        <svg class="w-10 h-10 text-burgundy-800 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                        <span class="text-[10px] font-bold text-gray-500">عضو معتمد</span>
+                      </div>
+                    </div>
+
+                    <span id="cardStatusBadge" class="mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 print-color-exact">
+                      بانتظار التسجيل
+                    </span>
+                  </div>
+
+                  <!-- جدول البيانات الكاملة للعضو -->
+                  <div class="flex-1 w-full divide-y divide-burgundy-900/10 text-sm">
+                    <div class="py-1.5 flex items-center justify-between gap-2">
+                      <span class="text-gray-500 font-bold text-xs">كود العضوية:</span>
+                      <span id="cardCode" class="font-extrabold text-burgundy-900 font-mono text-sm sm:text-base">—</span>
+                    </div>
+                    <div class="py-1.5 flex items-center justify-between gap-2">
+                      <span class="text-gray-500 font-bold text-xs">الاسم الكامل:</span>
+                      <span id="cardName" class="font-extrabold text-gray-900 text-right">—</span>
+                    </div>
+                    <div class="py-1.5 flex items-center justify-between gap-2">
+                      <span class="text-gray-500 font-bold text-xs">الرقم القومي:</span>
+                      <span id="cardNationalId" class="font-bold text-gray-800 font-mono">—</span>
+                    </div>
+                    <div class="py-1.5 flex items-center justify-between gap-2">
+                      <span class="text-gray-500 font-bold text-xs">رقم الهاتف:</span>
+                      <span id="cardPhone" class="font-bold text-gray-800 font-mono">—</span>
+                    </div>
+                    <div class="py-1.5 flex items-center justify-between gap-2">
+                      <span class="text-gray-500 font-bold text-xs">العنوان:</span>
+                      <span id="cardAddress" class="font-bold text-gray-800 text-right">—</span>
+                    </div>
+                    <div class="py-1.5 flex items-center justify-between gap-2">
+                      <span class="text-gray-500 font-bold text-xs">الصفة / اللجنة:</span>
+                      <span id="cardRole" class="font-extrabold text-burgundy-800 text-right">—</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- قسم الباركود الفريد المخصص للعضو -->
+                <div class="rounded-2xl bg-white border border-gold-300/90 p-3.5 text-center shadow-inner">
+                  <div class="flex items-center justify-between text-[11px] text-gray-500 font-bold mb-1.5 px-1">
+                    <span>باركود التحقق الخاص بالعضو</span>
+                    <span id="cardBarcodeLabel" class="font-mono text-burgundy-800">غير مُصدر بعد</span>
+                  </div>
+                  <div class="flex items-center justify-center overflow-x-auto py-1">
+                    <svg id="memberBarcodeSvg" class="max-w-full h-16"></svg>
+                  </div>
+                </div>
+
+                <!-- تذييل البطاقة -->
+                <div class="pt-2 border-t border-dashed border-burgundy-900/20 flex items-center justify-between text-[11px] text-gray-500 font-bold">
+                  <span>أمانة منية النصر — محافظة الدقهلية</span>
+                  <span id="cardIssueDate">تاريخ الإصدار: —</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- أزرار طباعة البطاقة وتسجيل عضو آخر -->
+          <div class="flex flex-col sm:flex-row items-center gap-3 no-print">
+            <button
+              type="button"
+              onclick="printMemberCard()"
+              class="w-full sm:flex-1 py-3.5 px-5 rounded-2xl bg-burgundy-900 hover:bg-burgundy-800 text-white font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 border border-gold-400/40"
+            >
+              <svg class="w-5 h-5 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>طباعة البطاقة</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="resetMemberForm(true)"
+              class="w-full sm:w-auto py-3.5 px-5 rounded-2xl bg-white hover:bg-gray-50 text-burgundy-900 font-extrabold text-sm border border-gray-300 shadow-sm transition-all cursor-pointer"
+            >
+              تسجيل عضو آخر
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- قسم تسجيل دخول الإدارة -->
+    <!-- ===================================================================== -->
+    <section id="adminLoginView" class="hidden max-w-md mx-auto py-6 no-print">
+      <div class="bg-white rounded-3xl shadow-royal border border-gold-200 p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div id="loginLogoBox" class="w-20 h-20 mx-auto rounded-2xl bg-burgundy-950/5 border-2 border-gold-400 p-2 flex items-center justify-center mb-3">
+            <img id="loginLogoImg" src="" alt="شعار حزب حماة الوطن" class="w-full h-full object-contain rounded-xl" />
+          </div>
+          <h2 class="text-2xl font-extrabold text-burgundy-900">دخول لوحة الإدارة</h2>
+          <p class="text-xs text-gray-500 mt-1">أمانة منية النصر — محافظة الدقهلية</p>
+        </div>
+
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label for="loginUsername" class="block text-sm font-bold text-gray-800 mb-1">اسم المستخدم</label>
+            <input
+              type="text"
+              id="loginUsername"
+              required
+              placeholder="أدخل اسم المستخدم"
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 focus:ring-2 focus:ring-gold-400/40 outline-none text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="loginPassword" class="block text-sm font-bold text-gray-800 mb-1">كلمة المرور</label>
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              placeholder="أدخل كلمة المرور"
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 focus:ring-2 focus:ring-gold-400/40 outline-none text-sm"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 rounded-2xl bg-burgundy-900 hover:bg-burgundy-800 text-white font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer"
+          >
+            تسجيل الدخول إلى اللوحة
+          </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-t border-gray-100 text-center text-xs text-gray-500">
+          البيانات الافتراضية للتجربة: <span class="font-bold text-burgundy-800">admin</span> / <span class="font-bold text-burgundy-800">123456</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- لوحة الإدارة المتكاملة -->
+    <!-- ===================================================================== -->
+    <section id="adminDashboardView" class="hidden space-y-6 no-print">
+
+      <!-- شريط الإدارة العلوي -->
+      <div class="bg-white rounded-3xl shadow-royal border border-gray-100 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">وضع الإدارة النشط</span>
+            <span class="text-xs text-gray-400">•</span>
+            <span class="text-xs text-gray-500 font-bold">أمانة منية النصر — محافظة الدقهلية</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-burgundy-900 mt-1">لوحة الإدارة — أمانة منية النصر</h2>
+          <p class="text-xs sm:text-sm text-gray-500">إدارة الأعضاء وسلة الاسترجاع والشعار وبيانات الدخول والربط السحابي وروابط الدعوة</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            onclick="syncCloudNow()"
+            class="px-4 py-2.5 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 text-white font-bold text-xs sm:text-sm shadow cursor-pointer flex items-center gap-1.5 transition"
+          >
+            <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>مزامنة الآن</span>
+          </button>
+
+          <button
+            onclick="exportMembersCSV()"
+            class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-burgundy-950 font-extrabold text-xs sm:text-sm shadow cursor-pointer transition"
+          >
+            تصدير CSV
+          </button>
+
+          <button
+            onclick="logoutAdmin()"
+            class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm cursor-pointer transition"
+          >
+            خروج
+          </button>
+        </div>
+      </div>
+
+      <!-- بطاقات الإحصائيات السريعة -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">إجمالي الأعضاء المسجلين</p>
+          <p id="statTotalMembers" class="text-3xl font-extrabold text-burgundy-900 mt-1">0</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">الأسماء في سلة المحذوفات</p>
+          <p id="statDeletedMembers" class="text-3xl font-extrabold text-amber-700 mt-1">0</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">حالة الشعار للجميع</p>
+          <p id="statLogoStatus" class="text-lg font-extrabold text-burgundy-800 mt-2">ظاهر للجميع</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">حالة الربط السحابي وآخر تحديث</p>
+          <p id="statCloudStatus" class="text-sm font-extrabold text-emerald-700 mt-2">متصل محلياً / جاهز للمزامنة</p>
+          <p id="statLastSync" class="text-[11px] text-gray-400 mt-0.5">—</p>
+        </div>
+      </div>
+
+      <!-- شبكة أدوات التحكم الإدارية الثلاثة (الدعوة + الشعار + الربط السحابي) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- 1. رابط دعوة الأعضاء (واتساب / نسخ) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gray-100 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-burgundy-900 mb-1">رابط دعوة الأعضاء (واتساب)</h3>
+            <p class="text-xs text-gray-500 leading-relaxed">انسخ رابط التسجيل المباشر للأعضاء أو أرسله فوراً عبر واتساب.</p>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs font-mono text-gray-700 break-all" id="inviteLinkBox"></div>
+
+          <div class="flex items-center gap-2.5">
+            <button
+              onclick="copyInviteLink()"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 text-white font-bold text-xs sm:text-sm cursor-pointer transition"
+            >
+              نسخ الرابط
+            </button>
+            <button
+              onclick="shareInviteWhatsApp()"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-burgundy-950 font-extrabold text-xs sm:text-sm cursor-pointer transition"
+            >
+              إرسال واتساب
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. التحكم الكامل في شعار الحزب (إظهار/إخفاء + رفع/رابط + تعميم للجميع) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gray-100 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-burgundy-900">التحكم في شعار الحزب وتعميمه</h3>
+              <p class="text-xs text-gray-500">إظهار أو إخفاء اللوجو وتبديله وتعميمه للجميع</p>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="logoVisibilityToggle"
+                checked
+                onchange="toggleLogoVisibility(this.checked)"
+                class="w-4 h-4 accent-burgundy-800 cursor-pointer"
+              />
+              <span class="text-xs font-extrabold text-burgundy-900">إظهار للكل</span>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input
+              type="file"
+              id="adminLogoFile"
+              accept="image/*"
+              onchange="handleAdminLogoUpload(event)"
+              class="block w-full text-xs text-gray-600 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-burgundy-900 file:text-gold-200 hover:file:bg-burgundy-800 cursor-pointer border border-gray-200 rounded-xl p-1"
+            />
+            <button
+              type="button"
+              onclick="restoreDefaultPartyLogo()"
+              class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold shrink-0 cursor-pointer"
+            >
+              الشعار الافتراضي
+            </button>
+          </div>
+
+          <input
+            type="text"
+            id="adminLogoUrlInput"
+            placeholder="أو الصق رابط صورة شعار جديد..."
+            class="w-full px-3.5 py-2 rounded-xl border border-gray-300 focus:border-burgundy-700 outline-none text-xs"
+          />
+
+          <button
+            type="button"
+            onclick="applyAndBroadcastLogo()"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-burgundy-950 font-extrabold text-xs sm:text-sm shadow cursor-pointer transition"
+          >
+            تطبيق وتعميم الشعار للجميع
+          </button>
+        </div>
+
+        <!-- 3. الربط السحابي (Google Apps Script Web App URL) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gray-100 shadow-sm flex flex-col justify-between space-y-3.5">
+          <div>
+            <h3 class="text-base font-extrabold text-burgundy-900 mb-1">ربط قاعدة البيانات السحابية</h3>
+            <p class="text-xs text-gray-500 leading-relaxed">
+              الصق رابط Web App URL الخاص بـ Google Apps Script لمزامنة الأعضاء وتعميم الشعار سحابياً.
+            </p>
+          </div>
+
+          <input
+            type="url"
+            id="cloudWebhookInput"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 outline-none text-xs font-mono"
+          />
+
+          <button
+            type="button"
+            onclick="saveCloudWebhook()"
+            class="w-full py-2.5 px-4 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer transition"
+          >
+            حفظ رابط الربط السحابي
+          </button>
+        </div>
+
+      </div>
+
+      <!-- قسم إدارة بيانات الدخول (تغيير اسم المستخدم وكلمة المرور فوراً) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gray-100 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-gray-100 pb-4 mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-burgundy-900">إدارة بيانات الدخول (اسم المستخدم وكلمة المرور)</h3>
+            <p class="text-xs text-gray-500">تحديث اسم المستخدم وكلمة المرور الخاصة بالإدارة وحفظهما فوراً وتطبيق التغيير في الحال</p>
+          </div>
+          <span class="text-xs font-bold text-burgundy-800 bg-gold-100 px-3 py-1 rounded-full">
+            المستخدم الحالي: <span id="currentAdminUserLabel" class="font-mono">admin</span>
+          </span>
+        </div>
+
+        <form id="credentialsForm" onsubmit="handleUpdateCredentials(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div>
+            <label for="newAdminUsername" class="block text-xs font-bold text-gray-700 mb-1">اسم المستخدم الجديد</label>
+            <input
+              type="text"
+              id="newAdminUsername"
+              required
+              placeholder="مثال: admin_menyet"
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 outline-none text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="newAdminPassword" class="block text-xs font-bold text-gray-700 mb-1">كلمة المرور الجديدة</label>
+            <input
+              type="password"
+              id="newAdminPassword"
+              required
+              minlength="4"
+              placeholder="أدخل كلمة المرور الجديدة"
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-burgundy-700 outline-none text-sm"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-2.5 px-5 rounded-xl bg-burgundy-900 hover:bg-burgundy-800 text-white font-extrabold text-sm shadow cursor-pointer transition"
+          >
+            حفظ وتحديث بيانات الدخول فوراً
+          </button>
+        </form>
+      </div>
+
+      <!-- سجل الأعضاء المسجلين والبحث الفوري -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gray-100 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-burgundy-900">سجل الأعضاء المسجلين</h3>
+            <p class="text-xs text-gray-500">بحث فوري بالاسم أو الرقم القومي أو الكود أو الهاتف أو الصفة، مع إمكانية عرض البطاقة أو نقلها للأرشيف</p>
+          </div>
+
+          <div class="w-full sm:w-80">
+            <input
+              type="text"
+              id="memberSearchInput"
+              oninput="renderMembersTable()"
+              placeholder="ابحث بالاسم أو الرقم القومي أو الكود أو الهاتف..."
+              class="w-full px-4 py-2 rounded-xl border border-gray-300 focus:border-burgundy-700 outline-none text-sm bg-gray-50 focus:bg-white"
+            />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-gray-200">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-burgundy-950 text-gold-200">
+                <th class="py-3 px-3.5 font-extrabold">كود العضوية</th>
+                <th class="py-3 px-3.5 font-extrabold">الاسم</th>
+                <th class="py-3 px-3.5 font-extrabold">الرقم القومي</th>
+                <th class="py-3 px-3.5 font-extrabold">الهاتف</th>
+                <th class="py-3 px-3.5 font-extrabold">العنوان</th>
+                <th class="py-3 px-3.5 font-extrabold">الصفة / اللجنة</th>
+                <th class="py-3 px-3.5 font-extrabold">تاريخ التسجيل</th>
+                <th class="py-3 px-3.5 font-extrabold text-center">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody" class="divide-y divide-gray-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- سلة المحذوفات / الأرشيف لاسترجاع الأسماء المحذوفة بالغلط -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-amber-200/90 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <h3 class="text-lg font-extrabold text-burgundy-900">الأسماء المحذوفة / سلة الاسترجاع</h3>
+            </div>
+            <p class="text-xs text-gray-500 mt-0.5">
+              إذا تم حذف اسم أو عضو بالخطأ، يظهر هنا ويمكنك استرجاعه بضغطة زر إلى سجل الأعضاء أو حذفه نهائياً
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-amber-100">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-amber-900 text-amber-100">
+                <th class="py-3 px-3.5 font-extrabold">كود العضوية</th>
+                <th class="py-3 px-3.5 font-extrabold">الاسم</th>
+                <th class="py-3 px-3.5 font-extrabold">الرقم القومي</th>
+                <th class="py-3 px-3.5 font-extrabold">الصفة / اللجنة</th>
+                <th class="py-3 px-3.5 font-extrabold">تاريخ الحذف</th>
+                <th class="py-3 px-3.5 font-extrabold text-center">إجراء الاسترجاع</th>
+              </tr>
+            </thead>
+            <tbody id="deletedMembersTableBody" class="divide-y divide-amber-50 bg-amber-50/20"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- الفوتر الرسمي -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-gray-500 no-print">
+    أعضاء حزب حماة الوطن أمانة منية النصر محافظة الدقهلية — منظومة العضوية والباركود والبطاقات الرقمية
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- الجافاسكريبت الكامل والمنظم لإدارة الحالة والتخزين والباركود والطباعة -->
+  <!-- ======================================================================= -->
+  <script>
+    /**
+     * توليد شعار SVG افتراضي عالي الجودة لحزب حماة الوطن كبيانات آمنة مدمجة
+     * يُستخدم افتراضياً لضمان ظهور الشعار فوراً في الهيدر، والبطاقة، وشاشة الدخول
+     * حتى بدون اتصال إنترنت، مع إمكانية تغييره أو إخفائه من لوحة الإدارة.
+     */
+    function createDefaultPartyLogoDataUrl() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b0c18"/>
+              <stop offset="100%" stop-color="#6e192f"/>
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5df9e"/>
+              <stop offset="50%" stop-color="#d49b2a"/>
+              <stop offset="100%" stop-color="#9e6a12"/>
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="112" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="8"/>
+          <circle cx="120" cy="120" r="96" fill="none" stroke="#f5df9e" stroke-width="2" stroke-dasharray="6 4" opacity="0.75"/>
+          <path d="M120 44 C150 68, 166 102, 156 138 C149 162, 132 178, 120 188 C108 178, 91 162, 84 138 C74 102, 90 68, 120 44 Z" fill="url(#goldGrad)" opacity="0.95"/>
+          <path d="M120 68 C138 88, 145 112, 138 136 C133 151, 125 160, 120 166 C115 160, 107 151, 102 136 C95 112, 102 88, 120 68 Z" fill="#3b0c18"/>
+          <path d="M120 92 C131 106, 134 122, 128 136 L112 136 C106 122, 109 106, 120 92 Z" fill="#f5df9e"/>
+          <text x="120" y="210" text-anchor="middle" fill="#f5df9e" font-family="Tajawal, sans-serif" font-size="16" font-weight="800">حماة الوطن • منية النصر</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // مفاتيح التخزين المحلي LocalStorage
+    const STORAGE_KEYS = {
+      MEMBERS: 'hwn_mnr_members_v2',
+      DELETED_MEMBERS: 'hwn_mnr_deleted_members_v2',
+      SETTINGS: 'hwn_mnr_settings_v2',
+      ADMIN_AUTH: 'hwn_mnr_admin_auth_v2'
+    };
+
+    const DEFAULT_LOGO = createDefaultPartyLogoDataUrl();
+
+    // بيانات تجريبية أولية لتسهيل التجربة الفورية
+    // لا توجد بيانات أعضاء تجريبية مضمّنة حفاظاً على خصوصية البيانات.
+    const INITIAL_MEMBERS = [];
+
+    const DEFAULT_SETTINGS = {
+      logoUrl: DEFAULT_LOGO,
+      logoVisible: true,
+      cloudWebhook: '',
+      adminUsername: 'admin',
+      adminPassword: '123456',
+      lastSync: 'منذ قليل'
+    };
+
+    // حالة التطبيق الحالية
+    let state = {
+      members: [],
+      deletedMembers: [],
+      settings: { ...DEFAULT_SETTINGS },
+      isAdminLoggedIn: false,
+      currentView: 'welcome',
+      draftMemberPhoto: '',
+      activePreviewMember: null
+    };
+
+    /**
+     * تحميل البيانات من LocalStorage بأمان مع معالجة أي أخطاء محتملة
+     */
+    function loadState() {
+      try {
+        const savedMembers = localStorage.getItem(STORAGE_KEYS.MEMBERS);
+        const savedDeleted = localStorage.getItem(STORAGE_KEYS.DELETED_MEMBERS);
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        const savedSession = sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH);
+
+        state.members = savedMembers ? JSON.parse(savedMembers) : [...INITIAL_MEMBERS];
+        state.deletedMembers = savedDeleted ? JSON.parse(savedDeleted) : [];
+        state.settings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : { ...DEFAULT_SETTINGS };
+        state.isAdminLoggedIn = savedSession === 'true';
+
+        if (!state.settings.logoUrl) {
+          state.settings.logoUrl = DEFAULT_LOGO;
+        }
+      } catch (err) {
+        console.error('خطأ أثناء قراءة البيانات المحلية:', err);
+        state.members = [...INITIAL_MEMBERS];
+        state.deletedMembers = [];
+        state.settings = { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    /**
+     * حفظ حالة البيانات في LocalStorage
+     */
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(state.members));
+        localStorage.setItem(STORAGE_KEYS.DELETED_MEMBERS, JSON.stringify(state.deletedMembers));
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+      } catch (err) {
+        console.error('خطأ أثناء حفظ البيانات:', err);
+        showToast('تعذر حفظ بعض البيانات محلياً بسبب مساحة التخزين', 'error');
+      }
+    }
+
+    /**
+     * عرض رسالة تنبيه احترافية أسفل الشاشة
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colorClasses =
+        type === 'error'
+          ? 'bg-rose-900 text-white border-rose-400'
+          : type === 'warning'
+          ? 'bg-amber-900 text-amber-100 border-amber-400'
+          : 'bg-burgundy-950 text-gold-100 border-gold-400';
+
+      toast.className = `toast-enter pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 ${colorClasses}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    /**
+     * تأمين النصوص من محارف HTML الخاصة لمنع XSS
+     */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * تحديث عرض الشعار في الهيدر، والبطاقة، وشاشة الدخول، وحالة لوحة الإدارة
+     */
+    function applyLogoSettings() {
+      const { logoUrl, logoVisible } = state.settings;
+      const effectiveSrc = logoUrl || DEFAULT_LOGO;
+
+      const imgs = [
+        document.getElementById('headerLogoImg'),
+        document.getElementById('welcomeLogoImg'),
+        document.getElementById('cardPartyLogoImg'),
+        document.getElementById('cardWatermarkImg'),
+        document.getElementById('loginLogoImg')
+      ];
+
+      imgs.forEach((img) => {
+        if (!img) return;
+        img.src = effectiveSrc;
+        img.onerror = () => {
+          img.src = DEFAULT_LOGO;
+        };
+      });
+
+      const wrappers = [
+        document.getElementById('headerLogoWrapper'),
+        document.getElementById('welcomeLogoBox'),
+        document.getElementById('cardPartyLogoBox'),
+        document.getElementById('cardWatermarkImg'),
+        document.getElementById('loginLogoBox')
+      ];
+
+      wrappers.forEach((el) => {
+        if (!el) return;
+        if (logoVisible) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      const toggleEl = document.getElementById('logoVisibilityToggle');
+      if (toggleEl) toggleEl.checked = !!logoVisible;
+
+      const urlInput = document.getElementById('adminLogoUrlInput');
+      if (urlInput && !effectiveSrc.startsWith('data:image/svg+xml')) {
+        urlInput.value = effectiveSrc;
+      }
+
+      const statusLabel = document.getElementById('statLogoStatus');
+      if (statusLabel) {
+        statusLabel.textContent = logoVisible ? 'ظاهر للجميع' : 'مخفي بقرار الإدارة';
+        statusLabel.className = logoVisible
+          ? 'text-lg font-extrabold text-emerald-700 mt-2'
+          : 'text-lg font-extrabold text-rose-700 mt-2';
+      }
+    }
+
+    /**
+     * التحكم الفوري في إظهار أو إخفاء شعار الحزب للجميع
+     */
+    function toggleLogoVisibility(isVisible) {
+      state.settings.logoVisible = !!isVisible;
+      persistState();
+      applyLogoSettings();
+      showToast(isVisible ? 'تم إظهار شعار الحزب للجميع' : 'تم إخفاء شعار الحزب حسب إعداد الإدارة');
+    }
+
+    /**
+     * رفع ملف صورة شعار جديد من جهاز المسؤول
+     */
+    function handleAdminLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('يرجى اختيار ملف صورة صالح للشعار', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.settings.logoUrl = e.target.result;
+        state.settings.logoVisible = true;
+        persistState();
+        applyLogoSettings();
+        showToast('تم تحميل الشعار الجديد وتطبيقه فوراً');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * استعادة الشعار الافتراضي لحزب حماة الوطن
+     */
+    function restoreDefaultPartyLogo() {
+      state.settings.logoUrl = DEFAULT_LOGO;
+      state.settings.logoVisible = true;
+      const urlInput = document.getElementById('adminLogoUrlInput');
+      if (urlInput) urlInput.value = '';
+      persistState();
+      applyLogoSettings();
+      showToast('تمت استعادة الشعار الافتراضي للحزب');
+    }
+
+    /**
+     * تطبيق وتعميم الشعار على كافة أجزاء المنظومة ومزامنته سحابياً إن وجد Webhook
+     */
+    async function applyAndBroadcastLogo() {
+      const urlInput = document.getElementById('adminLogoUrlInput');
+      const typedUrl = urlInput ? urlInput.value.trim() : '';
+
+      if (typedUrl) {
+        state.settings.logoUrl = typedUrl;
+      }
+      state.settings.logoVisible = true;
+      persistState();
+      applyLogoSettings();
+
+      if (state.settings.cloudWebhook) {
+        await sendCloudAction('broadcast_logo', {
+          logoUrl: state.settings.logoUrl,
+          logoVisible: state.settings.logoVisible
+        });
+      }
+
+      showToast('تم تطبيق وتعميم شعار الحزب على المنظومة بالكامل');
+    }
+
+    /**
+     * التنقل بين شاشات التطبيق (البداية / عضو / دخول الإدارة / لوحة الإدارة)
+     */
+    function switchView(viewName) {
+      state.currentView = viewName;
+
+      const views = {
+        welcome: document.getElementById('welcomeView'),
+        member: document.getElementById('memberView'),
+        adminLogin: document.getElementById('adminLoginView'),
+        adminDashboard: document.getElementById('adminDashboardView')
+      };
+
+      Object.values(views).forEach((el) => el.classList.add('hidden'));
+      if (views[viewName]) {
+        views[viewName].classList.remove('hidden');
+      }
+
+      updateHeaderButtonsStyle();
+
+      if (viewName === 'adminDashboard') {
+        refreshAdminDashboard();
+      }
+    }
+
+    /**
+     * تمييز زر الوضع النشط في الهيدر
+     */
+    function updateHeaderButtonsStyle() {
+      const btnMember = document.getElementById('btnModeMember');
+      const btnAdmin = document.getElementById('btnModeAdmin');
+      const isMemberActive = state.currentView === 'member';
+      const isAdminActive = state.currentView === 'adminDashboard' || state.currentView === 'adminLogin';
+
+      btnMember.className = isMemberActive
+        ? 'px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-2 shadow-md bg-gold-400 text-burgundy-950 ring-2 ring-white/60'
+        : 'px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-2 shadow-md bg-gold-500/90 hover:bg-gold-400 text-burgundy-950';
+
+      btnAdmin.className = isAdminActive
+        ? 'px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-2 shadow-md bg-white text-burgundy-950 ring-2 ring-gold-400'
+        : 'px-5 py-2.5 rounded-xl font-extrabold text-sm sm:text-base transition-all cursor-pointer flex items-center gap-2 shadow-md bg-burgundy-950/70 hover:bg-burgundy-900 text-white border border-gold-400/40';
+    }
+
+    /**
+     * فتح بوابة الإدارة (ينتقل مباشرة للوحة إذا كان مسجلاً، وإلا يفتح شاشة الدخول)
+     */
+    function openAdminPortal() {
+      if (state.isAdminLoggedIn) {
+        switchView('adminDashboard');
+      } else {
+        switchView('adminLogin');
+      }
+    }
+
+    /**
+     * التحقق من بيانات تسجيل دخول الإدارة
+     */
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      if (username === state.settings.adminUsername && password === state.settings.adminPassword) {
+        state.isAdminLoggedIn = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
+        document.getElementById('adminLoginForm').reset();
+        showToast('مرحباً بك في لوحة إدارة أمانة منية النصر');
+        switchView('adminDashboard');
+      } else {
+        showToast('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+      }
+    }
+
+    /**
+     * تسجيل الخروج من لوحة الإدارة
+     */
+    function logoutAdmin() {
+      state.isAdminLoggedIn = false;
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+      showToast('تم تسجيل الخروج بنجاح');
+      switchView('welcome');
+    }
+
+    /**
+     * تحديث اسم المستخدم وكلمة المرور وحفظهما فوراً
+     */
+    function handleUpdateCredentials(event) {
+      event.preventDefault();
+      const newUser = document.getElementById('newAdminUsername').value.trim();
+      const newPass = document.getElementById('newAdminPassword').value;
+
+      if (newUser.length < 3 || newPass.length < 4) {
+        showToast('يرجى إدخال اسم مستخدم وكلمة مرور مناسبة (4 أحرف على الأقل)', 'error');
+        return;
+      }
+
+      state.settings.adminUsername = newUser;
+      state.settings.adminPassword = newPass;
+      persistState();
+
+      document.getElementById('currentAdminUserLabel').textContent = newUser;
+      document.getElementById('credentialsForm').reset();
+      showToast('تم تحديث اسم المستخدم وكلمة المرور وحفظهما فوراً');
+    }
+
+    /**
+     * رفع صورة العضو لعرضها في الكارنيه
+     */
+    function handleMemberPhotoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('يرجى اختيار ملف صورة صحيح', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.draftMemberPhoto = e.target.result;
+        renderCardPreview({
+          code: state.activePreviewMember?.code || 'بانتظار الإصدار',
+          name: document.getElementById('memberName').value.trim() || '—',
+          nationalId: document.getElementById('memberNationalId').value.trim() || '—',
+          phone: document.getElementById('memberPhone').value.trim() || '—',
+          address: document.getElementById('memberAddress').value.trim() || '—',
+          role: document.getElementById('memberRole').value.trim() || '—',
+          photo: state.draftMemberPhoto,
+          isIssued: !!state.activePreviewMember
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * إزالة صورة العضو المختارة
+     */
+    function clearMemberPhoto() {
+      state.draftMemberPhoto = '';
+      const fileInput = document.getElementById('memberPhotoInput');
+      if (fileInput) fileInput.value = '';
+      renderCardPreview({
+        code: state.activePreviewMember?.code || 'بانتظار الإصدار',
+        name: document.getElementById('memberName').value.trim() || '—',
+        nationalId: document.getElementById('memberNationalId').value.trim() || '—',
+        phone: document.getElementById('memberPhone').value.trim() || '—',
+        address: document.getElementById('memberAddress').value.trim() || '—',
+        role: document.getElementById('memberRole').value.trim() || '—',
+        photo: '',
+        isIssued: !!state.activePreviewMember
+      });
+    }
+
+    /**
+     * توليد كود عضوية فريد لأمانة منية النصر
+     */
+    function generateUniqueMemberCode() {
+      let code = '';
+      const existingCodes = new Set([
+        ...state.members.map((m) => m.code),
+        ...state.deletedMembers.map((m) => m.code)
+      ]);
+
+      do {
+        const num = Math.floor(1000 + Math.random() * 9000);
+        code = `HWN-MNR-${num}`;
+      } while (existingCodes.has(code));
+
+      return code;
+    }
+
+    /**
+     * تنسيق التاريخ والوقت الحالي بالعربية
+     */
+    function formatNowArabic() {
+      const now = new Date();
+      return now.toLocaleString('ar-EG', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    /**
+     * معالجة تسجيل عضو جديد وإصدار كود العضوية والباركود الخاص به
+     */
+    async function handleMemberSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('memberName').value.trim();
+      const nationalId = document.getElementById('memberNationalId').value.trim();
+      const phone = document.getElementById('memberPhone').value.trim();
+      const address = document.getElementById('memberAddress').value.trim();
+      const role = document.getElementById('memberRole').value.trim();
+
+      if (!name || !nationalId || !phone || !address || !role) {
+        showToast('يرجى استكمال جميع الحقول المطلوبة', 'error');
+        return;
+      }
+
+      if (!/^\d{14}$/.test(nationalId)) {
+        showToast('يجب أن يتكون الرقم القومي من 14 رقماً صحيحاً', 'error');
+        return;
+      }
+
+      const code = generateUniqueMemberCode();
+      const newMember = {
+        id: 'mem-' + Date.now(),
+        code,
+        name,
+        nationalId,
+        phone,
+        address,
+        role,
+        photo: state.draftMemberPhoto || '',
+        createdAt: formatNowArabic()
+      };
+
+      state.members.unshift(newMember);
+      state.activePreviewMember = newMember;
+      persistState();
+
+      renderCardPreview({
+        ...newMember,
+        isIssued: true
+      });
+
+      if (state.settings.cloudWebhook) {
+        await sendCloudAction('add_member', newMember);
+      }
+
+      showToast(`تم تسجيل العضو بنجاح وإصدار الكود ${code} والباركود الخاص به`);
+    }
+
+    /**
+     * رسم الباركود الفريد المخصص للعضو باستخدام مكتبة JsBarcode
+     * بحيث يعتمد على كود العضوية والرقم القومي لتفرده التام بكل عضو
+     */
+    function renderUniqueBarcode(barcodeValue, displayLabel) {
+      const svgEl = document.getElementById('memberBarcodeSvg');
+      const labelEl = document.getElementById('cardBarcodeLabel');
+
+      if (!svgEl) return;
+
+      if (!barcodeValue) {
+        svgEl.innerHTML = '';
+        if (labelEl) labelEl.textContent = 'غير مُصدر بعد';
+        return;
+      }
+
+      try {
+        JsBarcode('#memberBarcodeSvg', barcodeValue, {
+          format: 'CODE128',
+          lineColor: '#24070e',
+          background: '#ffffff',
+          width: 2,
+          height: 54,
+          displayValue: true,
+          font: 'monospace',
+          fontOptions: 'bold',
+          fontSize: 13,
+          margin: 4
+        });
+        if (labelEl) {
+          labelEl.textContent = displayLabel || barcodeValue;
+        }
+      } catch (err) {
+        console.error('خطأ في توليد الباركود:', err);
+      }
+    }
+
+    /**
+     * تحديث معاينة بطاقة العضوية / الكارنيه
+     */
+    function renderCardPreview(data) {
+      const cardCode = document.getElementById('cardCode');
+      const cardName = document.getElementById('cardName');
+      const cardNationalId = document.getElementById('cardNationalId');
+      const cardPhone = document.getElementById('cardPhone');
+      const cardAddress = document.getElementById('cardAddress');
+      const cardRole = document.getElementById('cardRole');
+      const cardStatusBadge = document.getElementById('cardStatusBadge');
+      const cardIssueDate = document.getElementById('cardIssueDate');
+      const cardMemberPhoto = document.getElementById('cardMemberPhoto');
+      const cardMemberDefaultAvatar = document.getElementById('cardMemberDefaultAvatar');
+
+      cardCode.textContent = data.code || '—';
+      cardName.textContent = data.name || '—';
+      cardNationalId.textContent = data.nationalId || '—';
+      cardPhone.textContent = data.phone || '—';
+      cardAddress.textContent = data.address || '—';
+      cardRole.textContent = data.role || '—';
+      cardIssueDate.textContent = `تاريخ الإصدار: ${data.createdAt || formatNowArabic()}`;
+
+      if (data.photo) {
+        cardMemberPhoto.src = data.photo;
+        cardMemberPhoto.classList.remove('hidden');
+        cardMemberDefaultAvatar.classList.add('hidden');
+      } else {
+        cardMemberPhoto.src = '';
+        cardMemberPhoto.classList.add('hidden');
+        cardMemberDefaultAvatar.classList.remove('hidden');
+      }
+
+      if (data.isIssued) {
+        cardStatusBadge.textContent = 'عضوية مفعّلة ✓';
+        cardStatusBadge.className =
+          'mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 print-color-exact';
+
+        // باركود فريد يجمع كود العضوية مع الرقم القومي ليكون مخصصاً لهذا العضو وحده
+        const uniquePayload = `${data.code}-${data.nationalId}`;
+        renderUniqueBarcode(uniquePayload, `ID: ${data.code}`);
+      } else {
+        cardStatusBadge.textContent = 'بانتظار التسجيل';
+        cardStatusBadge.className =
+          'mt-2 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 print-color-exact';
+        renderUniqueBarcode('', 'غير مُصدر بعد');
+      }
+    }
+
+    /**
+     * إعادة ضبط نموذج تسجيل العضو لبدء تسجيل جديد
+     */
+    function resetMemberForm(showNotification = false) {
+      document.getElementById('memberRegistrationForm').reset();
+      state.draftMemberPhoto = '';
+      state.activePreviewMember = null;
+
+      renderCardPreview({
+        code: '—',
+        name: '—',
+        nationalId: '—',
+        phone: '—',
+        address: '—',
+        role: '—',
+        photo: '',
+        isIssued: false
+      });
+
+      if (showNotification) {
+        showToast('تم تفريغ النموذج لتسجيل عضو جديد');
+      }
+    }
+
+    /**
+     * طباعة بطاقة العضوية بشكل كامل ومنسق
+     */
+    function printMemberCard() {
+      if (!state.activePreviewMember) {
+        showToast('يرجى تسجيل العضو أولاً أو اختيار عضو من لوحة الإدارة لإصدار البطاقة قبل الطباعة', 'warning');
+        return;
+      }
+
+      document.body.classList.add('printing-card');
+      window.print();
+
+      setTimeout(() => {
+        document.body.classList.remove('printing-card');
+      }, 600);
+    }
+
+    /**
+     * عرض بطاقة عضو مسجل مسبقاً في الكارنيه والانتقال لمعاينتها أو طباعتها
+     */
+    function viewMemberCard(memberId) {
+      const found = state.members.find((m) => m.id === memberId);
+      if (!found) return;
+
+      state.activePreviewMember = found;
+      renderCardPreview({
+        ...found,
+        isIssued: true
+      });
+      switchView('member');
+      showToast(`تم تحميل بطاقة العضو ${found.name} والباركود الخاص به`);
+    }
+
+    /**
+     * نقل عضو من سجل الأعضاء إلى سلة المحذوفات / الأرشيف (وليس حذفاً أعمى)
+     * حتى يتمكن الأدمن من استرجاعه بسهولة إذا تم حذفه بالغلط
+     */
+    function moveMemberToTrash(memberId) {
+      const idx = state.members.findIndex((m) => m.id === memberId);
+      if (idx === -1) return;
+
+      const [removed] = state.members.splice(idx, 1);
+      removed.deletedAt = formatNowArabic();
+      state.deletedMembers.unshift(removed);
+
+      if (state.activePreviewMember?.id === memberId) {
+        state.activePreviewMember = null;
+      }
+
+      persistState();
+      refreshAdminDashboard();
+      showToast(`تم نقل "${removed.name}" إلى سلة المحذوفات ويمكن استرجاعه في أي وقت`, 'warning');
+    }
+
+    /**
+     * استرجاع عضو محذوف من سلة الاسترجاع وإعادته إلى سجل الأعضاء النشطين
+     */
+    function restoreDeletedMember(memberId) {
+      const idx = state.deletedMembers.findIndex((m) => m.id === memberId);
+      if (idx === -1) return;
+
+      const [restored] = state.deletedMembers.splice(idx, 1);
+      delete restored.deletedAt;
+      state.members.unshift(restored);
+
+      persistState();
+      refreshAdminDashboard();
+      showToast(`تم استرجاع العضو "${restored.name}" بنجاح إلى سجل الأعضاء`);
+    }
+
+    /**
+     * حذف نهائي من سلة المحذوفات
+     */
+    function permanentDeleteMember(memberId) {
+      const idx = state.deletedMembers.findIndex((m) => m.id === memberId);
+      if (idx === -1) return;
+
+      const [gone] = state.deletedMembers.splice(idx, 1);
+      persistState();
+      refreshAdminDashboard();
+      showToast(`تم حذف "${gone.name}" نهائياً من الأرشيف`, 'error');
+    }
+
+    /**
+     * تحديث كافة عناصر لوحة الإدارة
+     */
+    function refreshAdminDashboard() {
+      document.getElementById('statTotalMembers').textContent = state.members.length;
+      document.getElementById('statDeletedMembers').textContent = state.deletedMembers.length;
+      document.getElementById('currentAdminUserLabel').textContent = state.settings.adminUsername;
+
+      const webhookInput = document.getElementById('cloudWebhookInput');
+      if (webhookInput) webhookInput.value = state.settings.cloudWebhook || '';
+
+      const cloudStatusEl = document.getElementById('statCloudStatus');
+      const lastSyncEl = document.getElementById('statLastSync');
+      if (state.settings.cloudWebhook) {
+        cloudStatusEl.textContent = 'مرتبط بقاعدة البيانات السحابية';
+        cloudStatusEl.className = 'text-sm font-extrabold text-emerald-700 mt-2';
+      } else {
+        cloudStatusEl.textContent = 'تخزين محلي نشط (جاهز للربط السحابي)';
+        cloudStatusEl.className = 'text-sm font-extrabold text-burgundy-800 mt-2';
+      }
+      if (lastSyncEl) {
+        lastSyncEl.textContent = `آخر تحديث: ${state.settings.lastSync || '—'}`;
+      }
+
+      const inviteBox = document.getElementById('inviteLinkBox');
+      if (inviteBox) {
+        inviteBox.textContent = getInviteUrl();
+      }
+
+      renderMembersTable();
+      renderDeletedMembersTable();
+    }
+
+    /**
+     * رسم جدول الأعضاء المسجلين مع البحث الفوري
+     */
+    function renderMembersTable() {
+      const tbody = document.getElementById('membersTableBody');
+      const searchQuery = (document.getElementById('memberSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = state.members.filter((m) => {
+        if (!searchQuery) return true;
+        return (
+          (m.code && m.code.toLowerCase().includes(searchQuery)) ||
+          (m.name && m.name.toLowerCase().includes(searchQuery)) ||
+          (m.nationalId && m.nationalId.toLowerCase().includes(searchQuery)) ||
+          (m.phone && m.phone.toLowerCase().includes(searchQuery)) ||
+          (m.address && m.address.toLowerCase().includes(searchQuery)) ||
+          (m.role && m.role.toLowerCase().includes(searchQuery))
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-8 px-4 text-center text-gray-500 font-bold">
+              لا توجد نتائج مطابقة للبحث في سجل الأعضاء
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (m) => `
+          <tr class="hover:bg-gold-50/40 transition">
+            <td class="py-3 px-3.5 font-mono font-extrabold text-burgundy-900 whitespace-nowrap">${escapeHtml(m.code)}</td>
+            <td class="py-3 px-3.5 font-bold text-gray-900">${escapeHtml(m.name)}</td>
+            <td class="py-3 px-3.5 font-mono text-gray-700">${escapeHtml(m.nationalId)}</td>
+            <td class="py-3 px-3.5 font-mono text-gray-700">${escapeHtml(m.phone)}</td>
+            <td class="py-3 px-3.5 text-gray-700">${escapeHtml(m.address)}</td>
+            <td class="py-3 px-3.5 font-bold text-burgundy-800">${escapeHtml(m.role)}</td>
+            <td class="py-3 px-3.5 text-xs text-gray-500 whitespace-nowrap">${escapeHtml(m.createdAt)}</td>
+            <td class="py-3 px-3.5 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button
+                  onclick="viewMemberCard('${escapeHtml(m.id)}')"
+                  class="px-2.5 py-1 rounded-lg bg-burgundy-900 hover:bg-burgundy-800 text-white text-xs font-bold cursor-pointer transition"
+                >
+                  البطاقة
+                </button>
+                <button
+                  onclick="moveMemberToTrash('${escapeHtml(m.id)}')"
+                  class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer transition"
+                >
+                  حذف
+                </button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    /**
+     * رسم جدول سلة المحذوفات / الأرشيف مع أزرار الاسترجاع والحذف النهائي
+     */
+    function renderDeletedMembersTable() {
+      const tbody = document.getElementById('deletedMembersTableBody');
+
+      if (state.deletedMembers.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-6 px-4 text-center text-gray-400 font-bold">
+              سلة المحذوفات فارغة حالياً
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = state.deletedMembers
+        .map(
+          (m) => `
+          <tr class="hover:bg-amber-50/70 transition">
+            <td class="py-3 px-3.5 font-mono font-bold text-gray-700">${escapeHtml(m.code)}</td>
+            <td class="py-3 px-3.5 font-bold text-gray-900">${escapeHtml(m.name)}</td>
+            <td class="py-3 px-3.5 font-mono text-gray-600">${escapeHtml(m.nationalId)}</td>
+            <td class="py-3 px-3.5 text-gray-700">${escapeHtml(m.role)}</td>
+            <td class="py-3 px-3.5 text-xs text-amber-800 font-bold">${escapeHtml(m.deletedAt || '—')}</td>
+            <td class="py-3 px-3.5 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button
+                  onclick="restoreDeletedMember('${escapeHtml(m.id)}')"
+                  class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer transition shadow-sm"
+                >
+                  استرجاع
+                </button>
+                <button
+                  onclick="permanentDeleteMember('${escapeHtml(m.id)}')"
+                  class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold cursor-pointer transition"
+                >
+                  حذف نهائي
+                </button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    /**
+     * الحصول على رابط الدعوة المباشر
+     */
+    function getInviteUrl() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('mode', 'register');
+        return url.toString();
+      } catch {
+        return 'https://humaat-alwatan-menyet-elnasr.local/?mode=register';
+      }
+    }
+
+    /**
+     * نسخ رابط الدعوة إلى الحافظة مع توافقية المتصفحات والـ iFrame
+     */
+    function copyInviteLink() {
+      const link = getInviteUrl();
+      const tempInput = document.createElement('input');
+      tempInput.value = link;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ رابط دعوة الأعضاء بنجاح');
+      } catch {
+        showToast('تعذر النسخ التلقائي، يمكنك نسخ الرابط يدوياً', 'warning');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /**
+     * مشاركة رابط الدعوة عبر واتساب
+     */
+    function shareInviteWhatsApp() {
+      const link = getInviteUrl();
+      const text = encodeURIComponent(
+        `أعضاء حزب حماة الوطن — أمانة منية النصر محافظة الدقهلية\nسجل عضويتك وأصدر بطاقتك الرقمية والباركود الخاص بك عبر الرابط:\n${link}`
+      );
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * حفظ رابط Google Apps Script Web App URL
+     */
+    function saveCloudWebhook() {
+      const input = document.getElementById('cloudWebhookInput');
+      const url = input ? input.value.trim() : '';
+
+      if (url && !url.startsWith('http')) {
+        showToast('يرجى إدخال رابط صحيح يبدأ بـ https://', 'error');
+        return;
+      }
+
+      state.settings.cloudWebhook = url;
+      state.settings.lastSync = formatNowArabic();
+      persistState();
+      refreshAdminDashboard();
+      showToast('تم حفظ رابط الربط السحابي بنجاح');
+    }
+
+    /**
+     * إرسال إجراء إلى Google Apps Script Webhook بأمان
+     */
+    async function sendCloudAction(action, payload) {
+      if (!state.settings.cloudWebhook) return false;
+      try {
+        await fetch(state.settings.cloudWebhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action,
+            payload,
+            timestamp: new Date().toISOString()
+          })
+        });
+        state.settings.lastSync = formatNowArabic();
+        persistState();
+        return true;
+      } catch (err) {
+        console.warn('تعذر الاتصال بالربط السحابي مباشرة:', err);
+        return false;
+      }
+    }
+
+    /**
+     * تنفيذ مزامنة فورية للبيانات والشعار
+     */
+    async function syncCloudNow() {
+      state.settings.lastSync = formatNowArabic();
+      persistState();
+      if (state.settings.cloudWebhook) {
+        await sendCloudAction('sync_members', {
+          membersCount: state.members.length,
+          members: state.members
+        });
+      }
+      refreshAdminDashboard();
+      showToast('تمت مزامنة البيانات وتحديث حالة النظام');
+    }
+
+    /**
+     * تصدير سجل الأعضاء كملف CSV يدعم اللغة العربية (BOM UTF-8)
+     */
+    function exportMembersCSV() {
+      if (state.members.length === 0) {
+        showToast('لا توجد بيانات أعضاء لتصديرها', 'warning');
+        return;
+      }
+
+      const headers = ['كود العضوية', 'الاسم الكامل', 'الرقم القومي', 'رقم الهاتف', 'العنوان', 'الصفة / اللجنة', 'تاريخ التسجيل'];
+      const rows = state.members.map((m) => [
+        m.code,
+        m.name,
+        m.nationalId,
+        m.phone,
+        m.address,
+        m.role,
+        m.createdAt
+      ]);
+
+      const csvContent =
+        '\uFEFF' +
+        [headers, ...rows]
+          .map((row) => row.map((cell) => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
+          .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `اعضاء_حماة_الوطن_منية_النصر_${Date.now()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير سجل الأعضاء بصيغة CSV');
+    }
+
+    /**
+     * التهيئة الأولية عند تحميل الصفحة
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyLogoSettings();
+      renderCardPreview({
+        code: '—',
+        name: '—',
+        nationalId: '—',
+        phone: '—',
+        address: '—',
+        role: '—',
+        photo: '',
+        isIssued: false
+      });
+
+      // دعم فتح نموذج التسجيل مباشرة إذا جاء الزائر عبر رابط الدعوة (?mode=register)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('mode') === 'register') {
+          switchView('member');
+          return;
+        }
+      } catch {}
+
+      switchView('welcome');
+    });
+  </script>
+</body>
+</html>
